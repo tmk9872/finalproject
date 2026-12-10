@@ -55,7 +55,7 @@
 
       <h1>260 Final Project Proposals</h1>
 
-
+      <p class="author">Tae Kwak</p>
 
 
       <small class="dont-index">Source: <a href="https://github.com/tmk9872/bst260/blob/HEAD/vignettes/proposal.qmd" class="external-link"><code>vignettes/proposal.qmd</code></a></small>
@@ -72,7 +72,7 @@
 </h2>
 <section class="level2"><h3 id="background-and-research-question">Background and research question<a class="anchor" aria-label="anchor" href="#background-and-research-question"></a>
 </h3>
-<p>Firearms are used in a substantial share of suicide deaths in the United States, and attempts involving firearms are particularly likely to be fatal. A <a href="https://www.rand.org/research/gun-policy/analysis/essays/firearm-availability-suicide.html" class="external-link">RAND review of firearm availability and suicide</a> summarizes research finding that greater firearm availability is consistently associated with higher firearm suicide rates.</p>
+<p>Firearms are used in a substantial share of suicide deaths in the United States, and attempts involving firearms are particularly likely to be fatal. Previous research has identified associations between firearm availability and suicide mortality <span class="citation" data-cites="RAND2018">(<a href="#ref-RAND2018" role="doc-biblioref">RAND Corporation 2018</a>)</span>. More specifically, research has suggested that firearm purchase waiting-period laws may be associated with reductions in firearm suicide mortality, although findings vary across model specifications <span class="citation" data-cites="Luca2017">(<a href="#ref-Luca2017" role="doc-biblioref">Luca et al. 2017</a>)</span>.</p>
 <p>In a recent lecture, Dr. Vikram Patel from Harvard Medical School also discussed the relationship between firearm availability and suicide mortality.</p>
 <p>I am interested in whether a similar association can be observed when examining state-level firearm legislation and suicide mortality. Specifically, I plan to focus on firearm purchase waiting-period laws, which may influence how readily firearms can be obtained.</p>
 <p><strong>Research question:</strong> Is the presence of a state firearm purchase waiting-period law associated with lower firearm suicide mortality rates across U.S. states?</p>
@@ -80,8 +80,8 @@
 </h3>
 <p>I plan to combine two publicly available sources:</p>
 <ol type="1">
-<li><p><strong>RAND State Firearm Law Database:</strong> The <code>gunleg</code> dataset provided in the course package contains historical records of firearm legislation, including implementation, modification, and repeal dates. I will use these records to construct a binary indicator of whether a general firearm purchase waiting-period law was in effect in each state and year. The exposure will be coded as 1 if a qualifying law was in effect and 0 otherwise. I will account for implementation and repeal dates and examine any missing or ambiguous legislative records before finalizing the indicator.</p></li>
-<li><p><strong>CDC mortality data:</strong> I will obtain annual state-level suicide mortality data from <a href="https://wonder.cdc.gov/deaths-by-underlying-cause.html" class="external-link">CDC WONDER’s Underlying Cause of Death database</a>. The primary outcome will be the age-adjusted firearm suicide death rate per 100,000 people (ICD-10 codes X72–X74), treated as a continuous variable.</p></li>
+<li><p><strong>RAND State Firearm Law Database:</strong> The <code>gunleg</code> dataset <span class="citation" data-cites="RANDLawDatabase">(<a href="#ref-RANDLawDatabase" role="doc-biblioref">RAND Corporation, n.d.</a>)</span> provided in the course package contains historical records of firearm legislation, including implementation, modification, and repeal dates. I will use these records to construct a binary indicator of whether a general firearm purchase waiting-period law was in effect in each state and year. The exposure will be coded as 1 if a qualifying law was in effect and 0 otherwise. I will account for implementation and repeal dates and examine any missing or ambiguous legislative records before finalizing the indicator.</p></li>
+<li><p><strong>CDC mortality data:</strong> I will obtain annual state-level suicide mortality data from CDC WONDER’s Underlying Cause of Death database <span class="citation" data-cites="CDCWONDER">(<a href="#ref-CDCWONDER" role="doc-biblioref">Centers for Disease Control and Prevention, n.d.</a>)</span>. The primary outcome will be the age-adjusted firearm suicide death rate per 100,000 people (ICD-10 codes X72–X74), treated as a continuous variable.</p></li>
 </ol>
 <p>The unit of analysis will be the <strong>state-year</strong>, covering the 50 U.S. states. For the primary analysis, I plan to focus on several selected years to compare states with and without waiting-period legislation. I will consider using the law status at the beginning of each year to account for legislation implemented partway through a calendar year.</p>
 <p>I will begin with descriptive statistics and visualizations to compare mortality rates across the two groups. I will then fit <strong>linear regression models</strong> to assess whether waiting-period legislation is associated with differences in firearm suicide rates.</p>
@@ -96,8 +96,9 @@
 </h2>
 <section class="level2"><h3 id="background-and-research-question-1">Background and research question<a class="anchor" aria-label="anchor" href="#background-and-research-question-1"></a>
 </h3>
-<p>Mental health is shaped by a range of behavioral, socioeconomic, and demographic factors. Sleep, physical activity, and financial circumstances are all plausible correlates of depressive symptoms, but their relationships may overlap. I am interested in whether these factors remain associated with self-reported depressive symptoms when considered together in a regression model.</p>
-<p>For this project, I plan to use the National Health and Nutrition Examination Survey (NHANES) data. The unit of analysis will be the individual survey respondent, focusing on adults aged 20 years and older from the 2009–2012 NHANES data available in the <code>NHANES</code> R package.</p>
+<p>Mental health is shaped by a range of behavioral, socioeconomic, and demographic factors. Previous research has highlighted the relationship between adverse economic circumstances and depression, including the bidirectional relationship between poverty and mental illness <span class="citation" data-cites="Ridley2020">(<a href="#ref-Ridley2020" role="doc-biblioref">Ridley et al. 2020</a>)</span> and the association between income inequality and depression <span class="citation" data-cites="Patel2018">(<a href="#ref-Patel2018" role="doc-biblioref">Patel et al. 2018</a>)</span>.</p>
+<p>Sleep, physical activity, and financial circumstances are all plausible correlates of depressive symptoms, but their relationships may overlap. I am interested in whether these factors remain associated with self-reported depressive symptoms when considered together in a regression model.</p>
+<p>For this project, I plan to use the National Health and Nutrition Examination Survey (NHANES) data <span class="citation" data-cites="NHANES">(<a href="#ref-NHANES" role="doc-biblioref">Pruim 2026</a>)</span>. The unit of analysis will be the individual survey respondent, focusing on adults aged 20 years and older from the 2009–2012 NHANES data available in the <code>NHANES</code> R package.</p>
 <p><strong>Research question:</strong> Among adults in the NHANES dataset, how are sleep duration, recreational physical activity, and household income relative to the poverty threshold associated with self-reported depressive symptoms after accounting for demographic characteristics?</p>
 </section><section class="level2"><h3 id="proposed-data-and-methodology-1">Proposed data and methodology<a class="anchor" aria-label="anchor" href="#proposed-data-and-methodology-1"></a>
 </h3>
@@ -125,6 +126,31 @@
 <p>Prompts:</p>
 <p>- <code>I want to investigate relationship between gun legislature and suicide mortalitiy. I already have gun legislature data from RAND. Suggest datasets I can use to understand suicide mortality by state</code></p>
 <p>- <code>Review my proposal for any grammar issue and any overreach in assumption</code></p>
+</section><section class="section level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-CDCWONDER" class="csl-entry" role="listitem">
+Centers for Disease Control and Prevention. n.d. <em>CDC WONDER: Underlying Cause of Death Database</em>. <a href="https://wonder.cdc.gov/deaths-by-underlying-cause.html" class="external-link">https://wonder.cdc.gov/deaths-by-underlying-cause.html</a>.
+</div>
+<div id="ref-Luca2017" class="csl-entry" role="listitem">
+Luca, Michael, Deepak Malhotra, and Christopher Poliquin. 2017. <span>“Handgun Waiting Periods Reduce Gun Deaths.”</span> <em>Proceedings of the National Academy of Sciences</em> 114 (46): 12162–65. <a href="https://doi.org/10.1073/pnas.1619896114" class="external-link">https://doi.org/10.1073/pnas.1619896114</a>.
+</div>
+<div id="ref-Patel2018" class="csl-entry" role="listitem">
+Patel, Vikram, Jonathan K. Burns, Monisha Dhingra, Leslie Tarver, Brandon A. Kohrt, and Crick Lund. 2018. <span>“Income Inequality and Depression: A Systematic Review and Meta-Analysis of the Association and a Scoping Review of Mechanisms.”</span> <em>World Psychiatry</em> 17 (1): 76–89. <a href="https://doi.org/10.1002/wps.20492" class="external-link">https://doi.org/10.1002/wps.20492</a>.
+</div>
+<div id="ref-NHANES" class="csl-entry" role="listitem">
+Pruim, Randall. 2026. <em>NHANES: Data from the US National Health and Nutrition Examination Study</em>. <a href="https://doi.org/10.32614/CRAN.package.NHANES" class="external-link">https://doi.org/10.32614/CRAN.package.NHANES</a>.
+</div>
+<div id="ref-RAND2018" class="csl-entry" role="listitem">
+RAND Corporation. 2018. <em>The Relationship Between Firearm Availability and Suicide</em>. <a href="https://www.rand.org/research/gun-policy/analysis/essays/firearm-availability-suicide.html" class="external-link">https://www.rand.org/research/gun-policy/analysis/essays/firearm-availability-suicide.html</a>.
+</div>
+<div id="ref-RANDLawDatabase" class="csl-entry" role="listitem">
+RAND Corporation. n.d. <em>State Firearm Law Navigator</em>. <a href="https://www.rand.org/research/gun-policy/law-navigator.html" class="external-link">https://www.rand.org/research/gun-policy/law-navigator.html</a>.
+</div>
+<div id="ref-Ridley2020" class="csl-entry" role="listitem">
+Ridley, Matthew, Gautam Rao, Frank Schilbach, and Vikram Patel. 2020. <span>“Poverty, Depression, and Anxiety: Causal Evidence and Mechanisms.”</span> <em>Science</em> 370 (6522): eaay0214. <a href="https://doi.org/10.1126/science.aay0214" class="external-link">https://doi.org/10.1126/science.aay0214</a>.
+</div>
+</div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
