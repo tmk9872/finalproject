@@ -1,13 +1,12 @@
 # Package index
 
-## All functions
+## Project Datasets
 
-- [`cdcfiremort`](https://github.com/vjcitn/bst260project-template/reference/cdcfiremort.md)
+Datasets available for the analysis of firearm legislation and
+mortality.
+
+- [`cdcfiremort`](https://tmk9872.github.io/finalproject/reference/cdcfiremort.md)
   : data from CDC on rates of mortality by firearm by state by year
-- [`cdcmurd`](https://github.com/vjcitn/bst260project-template/reference/cdcmurd.md)
-  : data from CDC on homicide rates by state by year
-- [`gunleg`](https://github.com/vjcitn/bst260project-template/reference/gunleg.md)
+- [`gunleg`](https://tmk9872.github.io/finalproject/reference/gunleg.md)
   : data from RAND corporation on historical record of state
   legislatures actions on firearms control
-- [`waterborne`](https://github.com/vjcitn/bst260project-template/reference/waterborne.md)
-  : data from CDC on waterborne and foodborne illness events

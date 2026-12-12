@@ -1,0 +1,2 @@
+load("/Users/taekwak/Documents/finalproject/data/gunleg.rda")
+head(gunleg.rda)

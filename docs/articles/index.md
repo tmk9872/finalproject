@@ -2,5 +2,7 @@
 
 ### All vignettes
 
+- [Final Project 1: Firearm Legislation and Suicide
+  Mortality](https://tmk9872.github.io/finalproject/articles/project1.md):
 - [260 Final Project
-  Proposals](https://github.com/vjcitn/bst260project-template/articles/proposal.md):
+  Proposals](https://tmk9872.github.io/finalproject/articles/proposal.md):

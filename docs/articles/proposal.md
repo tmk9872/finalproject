@@ -15,10 +15,6 @@ firearm purchase waiting-period laws may be associated with reductions
 in firearm suicide mortality, although findings vary across model
 specifications ([Luca et al. 2017](#ref-Luca2017)).
 
-In a recent lecture, Dr. Vikram Patel from Harvard Medical School also
-discussed the relationship between firearm availability and suicide
-mortality.
-
 I am interested in whether a similar association can be observed when
 examining state-level firearm legislation and suicide mortality.
 Specifically, I plan to focus on firearm purchase waiting-period laws,

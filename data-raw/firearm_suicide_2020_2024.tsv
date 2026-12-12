@@ -1,0 +1,277 @@
+"Notes"	"State"	"State Code"	"Year"	"Year Code"	Deaths	Population	Crude Rate	Crude Rate Lower 95% Confidence Interval	Crude Rate Upper 95% Confidence Interval	Age Adjusted Rate	Age Adjusted Rate Lower 95% Confidence Interval	Age Adjusted Rate Upper 95% Confidence Interval	Age Adjusted Rate Standard Error
+	"Alabama"	"01"	"2021"	"2021"	623	5039877	12.36	11.39	13.33	11.66	10.74	12.65	0.48
+	"Alabama"	"01"	"2022"	"2022"	614	5074296	12.10	11.14	13.06	11.55	10.63	12.54	0.48
+	"Alabama"	"01"	"2023"	"2023"	618	5108468	12.10	11.14	13.05	11.57	10.65	12.56	0.48
+	"Alabama"	"01"	"2024 "	"2024"	622	5157699	12.06	11.11	13.01	11.50	10.59	12.47	0.47
+	"Alaska"	"02"	"2021"	"2021"	142	732673	19.38	16.19	22.57	19.92	16.73	23.65	1.70
+	"Alaska"	"02"	"2022"	"2022"	114	733583	15.54	12.69	18.39	15.88	13.06	19.22	1.51
+	"Alaska"	"02"	"2023"	"2023"	120	733406	16.36	13.43	19.29	15.95	13.18	19.24	1.48
+	"Alaska"	"02"	"2024 "	"2024"	141	740133	19.05	15.91	22.20	18.72	15.72	22.22	1.60
+	"Arizona"	"04"	"2021"	"2021"	879	7276316	12.08	11.28	12.88	11.22	10.47	12.02	0.39
+	"Arizona"	"04"	"2022"	"2022"	982	7359197	13.34	12.51	14.18	12.21	11.43	13.03	0.40
+	"Arizona"	"04"	"2023"	"2023"	951	7431344	12.80	11.98	13.61	11.78	11.02	12.58	0.39
+	"Arizona"	"04"	"2024 "	"2024"	933	7582384	12.30	11.52	13.09	11.28	10.54	12.06	0.38
+	"Arkansas"	"05"	"2021"	"2021"	391	3025891	12.92	11.64	14.20	12.52	11.28	13.87	0.65
+	"Arkansas"	"05"	"2022"	"2022"	341	3045637	11.20	10.01	12.38	10.86	9.71	12.12	0.60
+	"Arkansas"	"05"	"2023"	"2023"	394	3067732	12.84	11.58	14.11	12.27	11.05	13.59	0.64
+	"Arkansas"	"05"	"2024 "	"2024"	402	3088354	13.02	11.74	14.29	12.49	11.27	13.82	0.64
+	"California"	"06"	"2021"	"2021"	1575	39237836	4.01	3.82	4.21	3.78	3.60	3.98	0.10
+	"California"	"06"	"2022"	"2022"	1689	39029342	4.33	4.12	4.53	3.98	3.79	4.18	0.10
+	"California"	"06"	"2023"	"2023"	1647	38965193	4.23	4.02	4.43	3.87	3.68	4.07	0.10
+	"California"	"06"	"2024 "	"2024"	1530	39431263	3.88	3.69	4.07	3.52	3.34	3.71	0.09
+	"Colorado"	"08"	"2021"	"2021"	745	5812069	12.82	11.90	13.74	12.24	11.37	13.18	0.46
+	"Colorado"	"08"	"2022"	"2022"	691	5839926	11.83	10.95	12.71	11.11	10.28	11.99	0.43
+	"Colorado"	"08"	"2023"	"2023"	721	5877610	12.27	11.37	13.16	11.52	10.69	12.42	0.44
+	"Colorado"	"08"	"2024 "	"2024"	712	5957493	11.95	11.07	12.83	11.14	10.32	12.01	0.42
+	"Connecticut"	"09"	"2021"	"2021"	122	3605597	3.38	2.78	3.98	2.89	2.38	3.49	0.27
+	"Connecticut"	"09"	"2022"	"2022"	132	3626205	3.64	3.02	4.26	3.40	2.83	4.07	0.31
+	"Connecticut"	"09"	"2023"	"2023"	112	3617176	3.10	2.52	3.67	2.78	2.27	3.39	0.27
+	"Connecticut"	"09"	"2024 "	"2024"	149	3675069	4.05	3.40	4.71	3.65	3.07	4.32	0.31
+	"Delaware"	"10"	"2021"	"2021"	76	1003384	7.57	5.97	9.48	7.36	5.74	9.33	0.88
+	"Delaware"	"10"	"2022"	"2022"	74	1018396	7.27	5.71	9.12	6.42	4.97	8.19	0.78
+	"Delaware"	"10"	"2023"	"2023"	76	1031890	7.37	5.80	9.22	6.57	5.11	8.37	0.79
+	"Delaware"	"10"	"2024 "	"2024"	71	1051917	6.75	5.27	8.51	6.18	4.76	7.94	0.77
+	"District of Columbia"	"11"	"2021"	"2021"	12	670050	1.79	0.93	3.13	1.59	0.79	2.95	0.48
+	"District of Columbia"	"11"	"2022"	"2022"	12	671803	1.79	0.92	3.12	1.67	0.84	3.09	0.50
+	"District of Columbia"	"11"	"2023"	"2023"	10	678972	1.47	0.71	2.71	1.52	0.72	2.92	0.49
+	"District of Columbia"	"11"	"2024 "	"2024"	13	702250	1.85	0.99	3.17	1.50	0.78	2.75	0.43
+	"Florida"	"12"	"2021"	"2021"	1928	21781128	8.85	8.46	9.25	7.85	7.49	8.23	0.19
+	"Florida"	"12"	"2022"	"2022"	1988	22244823	8.94	8.54	9.33	7.75	7.40	8.12	0.18
+	"Florida"	"12"	"2023"	"2023"	2099	22610726	9.28	8.89	9.68	8.07	7.71	8.44	0.18
+	"Florida"	"12"	"2024 "	"2024"	2228	23372215	9.53	9.14	9.93	8.18	7.82	8.54	0.18
+	"Georgia"	"13"	"2021"	"2021"	1115	10799566	10.32	9.72	10.93	10.04	9.45	10.66	0.31
+	"Georgia"	"13"	"2022"	"2022"	1050	10912876	9.62	9.04	10.20	9.33	8.77	9.92	0.29
+	"Georgia"	"13"	"2023"	"2023"	1116	11029227	10.12	9.52	10.71	9.73	9.15	10.33	0.30
+	"Georgia"	"13"	"2024 "	"2024"	1112	11180878	9.95	9.36	10.53	9.56	9.00	10.15	0.29
+	"Hawaii"	"15"	"2021"	"2021"	42	1441553	2.91	2.10	3.94	2.82	2.01	3.88	0.45
+	"Hawaii"	"15"	"2022"	"2022"	45	1440196	3.12	2.28	4.18	2.82	2.03	3.84	0.44
+	"Hawaii"	"15"	"2023"	"2023"	50	1435138	3.48	2.59	4.59	3.12	2.28	4.20	0.46
+	"Hawaii"	"15"	"2024 "	"2024"	31	1446146	2.14	1.46	3.04	1.86	1.25	2.73	0.35
+	"Idaho"	"16"	"2021"	"2021"	262	1900923	13.78	12.11	15.45	13.64	12.01	15.45	0.86
+	"Idaho"	"16"	"2022"	"2022"	285	1939033	14.70	12.99	16.40	14.08	12.46	15.87	0.85
+	"Idaho"	"16"	"2023"	"2023"	304	1964726	15.47	13.73	17.21	15.14	13.46	16.99	0.88
+	"Idaho"	"16"	"2024 "	"2024"	286	2001619	14.29	12.63	15.94	13.65	12.08	15.38	0.83
+	"Illinois"	"17"	"2021"	"2021"	656	12671469	5.18	4.78	5.57	4.92	4.54	5.32	0.20
+	"Illinois"	"17"	"2022"	"2022"	676	12582032	5.37	4.97	5.78	4.99	4.61	5.39	0.20
+	"Illinois"	"17"	"2023"	"2023"	688	12549689	5.48	5.07	5.89	5.07	4.69	5.48	0.20
+	"Illinois"	"17"	"2024 "	"2024"	651	12710158	5.12	4.73	5.52	4.82	4.45	5.22	0.19
+	"Indiana"	"18"	"2021"	"2021"	695	6805985	10.21	9.45	10.97	9.90	9.17	10.69	0.38
+	"Indiana"	"18"	"2022"	"2022"	692	6833037	10.13	9.37	10.88	9.50	8.79	10.26	0.37
+	"Indiana"	"18"	"2023"	"2023"	757	6862199	11.03	10.25	11.82	10.62	9.86	11.42	0.40
+	"Indiana"	"18"	"2024 "	"2024"	768	6924275	11.09	10.31	11.88	10.69	9.93	11.49	0.39
+	"Iowa"	"19"	"2021"	"2021"	293	3193079	9.18	8.13	10.23	8.77	7.77	9.88	0.53
+	"Iowa"	"19"	"2022"	"2022"	288	3200517	9.00	7.96	10.04	8.53	7.54	9.62	0.52
+	"Iowa"	"19"	"2023"	"2023"	266	3207004	8.29	7.30	9.29	8.02	7.05	9.08	0.51
+	"Iowa"	"19"	"2024 "	"2024"	318	3241488	9.81	8.73	10.89	9.51	8.46	10.65	0.55
+	"Kansas"	"20"	"2021"	"2021"	345	2934582	11.76	10.52	13.00	11.63	10.41	12.97	0.64
+	"Kansas"	"20"	"2022"	"2022"	349	2937150	11.88	10.64	13.13	11.69	10.47	13.02	0.64
+	"Kansas"	"20"	"2023"	"2023"	320	2940546	10.88	9.69	12.07	10.73	9.56	12.01	0.61
+	"Kansas"	"20"	"2024 "	"2024"	316	2970606	10.64	9.46	11.81	10.53	9.38	11.80	0.61
+	"Kentucky"	"21"	"2021"	"2021"	534	4509394	11.84	10.84	12.85	11.39	10.42	12.43	0.51
+	"Kentucky"	"21"	"2022"	"2022"	527	4512310	11.68	10.68	12.68	11.34	10.37	12.39	0.51
+	"Kentucky"	"21"	"2023"	"2023"	542	4526154	11.97	10.97	12.98	11.27	10.31	12.30	0.50
+	"Kentucky"	"21"	"2024 "	"2024"	572	4588372	12.47	11.44	13.49	11.81	10.84	12.86	0.51
+	"Louisiana"	"22"	"2021"	"2021"	463	4624047	10.01	9.10	10.92	9.66	8.78	10.61	0.46
+	"Louisiana"	"22"	"2022"	"2022"	488	4590241	10.63	9.69	11.57	10.22	9.31	11.20	0.47
+	"Louisiana"	"22"	"2023"	"2023"	485	4573749	10.60	9.66	11.55	10.31	9.39	11.30	0.48
+	"Louisiana"	"22"	"2024 "	"2024"	443	4597740	9.64	8.74	10.53	9.28	8.41	10.21	0.45
+	"Maine"	"23"	"2021"	"2021"	158	1372247	11.51	9.72	13.31	10.94	9.21	12.95	0.92
+	"Maine"	"23"	"2022"	"2022"	156	1385340	11.26	9.49	13.03	9.78	8.21	11.62	0.84
+	"Maine"	"23"	"2023"	"2023"	158	1395722	11.32	9.56	13.09	10.61	8.94	12.56	0.89
+	"Maine"	"23"	"2024 "	"2024"	157	1405012	11.17	9.43	12.92	10.06	8.47	11.93	0.85
+	"Maryland"	"24"	"2021"	"2021"	310	6165129	5.03	4.47	5.59	4.68	4.16	5.25	0.27
+	"Maryland"	"24"	"2022"	"2022"	269	6164660	4.36	3.84	4.89	4.06	3.58	4.59	0.25
+	"Maryland"	"24"	"2023"	"2023"	267	6180253	4.32	3.80	4.84	4.08	3.60	4.62	0.26
+	"Maryland"	"24"	"2024 "	"2024"	302	6263220	4.82	4.28	5.37	4.49	3.99	5.05	0.26
+	"Massachusetts"	"25"	"2021"	"2021"	136	6984723	1.95	1.62	2.27	1.75	1.46	2.09	0.15
+	"Massachusetts"	"25"	"2022"	"2022"	149	6981974	2.13	1.79	2.48	1.97	1.66	2.33	0.17
+	"Massachusetts"	"25"	"2023"	"2023"	147	7001399	2.10	1.76	2.44	1.89	1.59	2.24	0.16
+	"Massachusetts"	"25"	"2024 "	"2024"	184	7136171	2.58	2.21	2.95	2.30	1.97	2.68	0.17
+	"Michigan"	"26"	"2021"	"2021"	810	10050811	8.06	7.50	8.61	7.54	7.01	8.11	0.27
+	"Michigan"	"26"	"2022"	"2022"	842	10034113	8.39	7.82	8.96	7.91	7.37	8.49	0.28
+	"Michigan"	"26"	"2023"	"2023"	836	10037261	8.33	7.76	8.89	7.94	7.40	8.52	0.28
+	"Michigan"	"26"	"2024 "	"2024"	801	10140459	7.90	7.35	8.45	7.35	6.83	7.90	0.27
+	"Minnesota"	"27"	"2021"	"2021"	393	5707390	6.89	6.21	7.57	6.59	5.94	7.30	0.34
+	"Minnesota"	"27"	"2022"	"2022"	402	5717184	7.03	6.34	7.72	6.68	6.02	7.39	0.34
+	"Minnesota"	"27"	"2023"	"2023"	379	5737915	6.61	5.94	7.27	6.23	5.60	6.92	0.33
+	"Minnesota"	"27"	"2024 "	"2024"	417	5793151	7.20	6.51	7.89	6.79	6.14	7.50	0.34
+	"Mississippi"	"28"	"2021"	"2021"	333	2949965	11.29	10.08	12.50	11.07	9.88	12.37	0.62
+	"Mississippi"	"28"	"2022"	"2022"	300	2940057	10.20	9.05	11.36	9.83	8.72	11.05	0.58
+	"Mississippi"	"28"	"2023"	"2023"	324	2939690	11.02	9.82	12.22	10.82	9.64	12.10	0.62
+	"Mississippi"	"28"	"2024 "	"2024"	313	2943045	10.64	9.46	11.81	10.16	9.03	11.39	0.59
+	"Missouri"	"29"	"2021"	"2021"	747	6168187	12.11	11.24	12.98	11.51	10.68	12.40	0.43
+	"Missouri"	"29"	"2022"	"2022"	806	6177957	13.05	12.15	13.95	12.41	11.54	13.33	0.45
+	"Missouri"	"29"	"2023"	"2023"	746	6196156	12.04	11.18	12.90	11.44	10.61	12.32	0.43
+	"Missouri"	"29"	"2024 "	"2024"	730	6245466	11.69	10.84	12.54	10.98	10.17	11.84	0.42
+	"Montana"	"30"	"2021"	"2021"	239	1104271	21.64	18.90	24.39	21.09	18.42	24.08	1.41
+	"Montana"	"30"	"2022"	"2022"	221	1122867	19.68	17.09	22.28	18.88	16.39	21.69	1.32
+	"Montana"	"30"	"2023"	"2023"	206	1132812	18.18	15.70	20.67	17.60	15.21	20.31	1.27
+	"Montana"	"30"	"2024 "	"2024"	212	1137233	18.64	16.13	21.15	16.90	14.62	19.48	1.21
+	"Nebraska"	"31"	"2021"	"2021"	145	1963692	7.38	6.18	8.59	7.39	6.21	8.73	0.63
+	"Nebraska"	"31"	"2022"	"2022"	185	1967923	9.40	8.05	10.76	9.13	7.83	10.59	0.69
+	"Nebraska"	"31"	"2023"	"2023"	165	1978379	8.34	7.07	9.61	8.11	6.90	9.49	0.64
+	"Nebraska"	"31"	"2024 "	"2024"	170	2005465	8.48	7.20	9.75	8.41	7.17	9.82	0.66
+	"Nevada"	"32"	"2021"	"2021"	413	3143991	13.14	11.87	14.40	12.70	11.48	14.03	0.64
+	"Nevada"	"32"	"2022"	"2022"	422	3177772	13.28	12.01	14.55	12.53	11.34	13.82	0.62
+	"Nevada"	"32"	"2023"	"2023"	417	3194176	13.06	11.80	14.31	11.93	10.79	13.18	0.60
+	"Nevada"	"32"	"2024 "	"2024"	402	3267467	12.30	11.10	13.51	11.44	10.32	12.65	0.58
+	"New Hampshire"	"33"	"2021"	"2021"	111	1388992	7.99	6.50	9.48	7.35	5.99	8.98	0.73
+	"New Hampshire"	"33"	"2022"	"2022"	134	1395231	9.60	7.98	11.23	8.59	7.14	10.31	0.78
+	"New Hampshire"	"33"	"2023"	"2023"	122	1402054	8.70	7.16	10.25	7.98	6.56	9.66	0.76
+	"New Hampshire"	"33"	"2024 "	"2024"	133	1409032	9.44	7.83	11.04	8.68	7.20	10.42	0.79
+	"New Jersey"	"34"	"2021"	"2021"	195	9267130	2.10	1.81	2.40	1.94	1.67	2.24	0.14
+	"New Jersey"	"34"	"2022"	"2022"	229	9261699	2.47	2.15	2.79	2.23	1.94	2.55	0.15
+	"New Jersey"	"34"	"2023"	"2023"	214	9290841	2.30	1.99	2.61	2.12	1.84	2.43	0.15
+	"New Jersey"	"34"	"2024 "	"2024"	222	9500851	2.34	2.03	2.64	2.09	1.82	2.39	0.14
+	"New Mexico"	"35"	"2021"	"2021"	305	2115877	14.41	12.80	16.03	13.91	12.35	15.62	0.82
+	"New Mexico"	"35"	"2022"	"2022"	306	2113344	14.48	12.86	16.10	13.82	12.27	15.53	0.81
+	"New Mexico"	"35"	"2023"	"2023"	284	2114371	13.43	11.87	14.99	12.80	11.32	14.45	0.78
+	"New Mexico"	"35"	"2024 "	"2024"	317	2130256	14.88	13.24	16.52	14.28	12.71	16.01	0.83
+	"New York"	"36"	"2021"	"2021"	439	19835913	2.21	2.01	2.42	2.01	1.82	2.22	0.10
+	"New York"	"36"	"2022"	"2022"	492	19677151	2.50	2.28	2.72	2.27	2.07	2.49	0.11
+	"New York"	"36"	"2023"	"2023"	491	19571216	2.51	2.29	2.73	2.24	2.04	2.45	0.10
+	"New York"	"36"	"2024 "	"2024"	503	19867248	2.53	2.31	2.75	2.30	2.10	2.52	0.11
+	"North Carolina"	"37"	"2021"	"2021"	916	10551162	8.68	8.12	9.24	8.17	7.63	8.73	0.28
+	"North Carolina"	"37"	"2022"	"2022"	992	10698973	9.27	8.69	9.85	8.65	8.11	9.22	0.28
+	"North Carolina"	"37"	"2023"	"2023"	1000	10835491	9.23	8.66	9.80	8.68	8.14	9.25	0.28
+	"North Carolina"	"37"	"2024 "	"2024"	1059	11046024	9.59	9.01	10.16	9.03	8.49	9.61	0.28
+	"North Dakota"	"38"	"2021"	"2021"	102	774948	13.16	10.61	15.72	13.29	10.78	16.26	1.35
+	"North Dakota"	"38"	"2022"	"2022"	104	779261	13.35	10.78	15.91	13.69	11.12	16.71	1.38
+	"North Dakota"	"38"	"2023"	"2023"	85	783926	10.84	8.66	13.41	10.44	8.29	13.03	1.16
+	"North Dakota"	"38"	"2024 "	"2024"	81	796568	10.17	8.08	12.64	10.46	8.26	13.11	1.19
+	"Ohio"	"39"	"2021"	"2021"	991	11780017	8.41	7.89	8.94	8.05	7.54	8.59	0.26
+	"Ohio"	"39"	"2022"	"2022"	1046	11756058	8.90	8.36	9.44	8.40	7.89	8.95	0.27
+	"Ohio"	"39"	"2023"	"2023"	1039	11785935	8.82	8.28	9.35	8.26	7.75	8.80	0.26
+	"Ohio"	"39"	"2024 "	"2024"	1115	11883304	9.38	8.83	9.93	8.89	8.36	9.45	0.27
+	"Oklahoma"	"40"	"2021"	"2021"	551	3986639	13.82	12.67	14.98	13.70	12.56	14.93	0.60
+	"Oklahoma"	"40"	"2022"	"2022"	539	4019800	13.41	12.28	14.54	12.99	11.90	14.17	0.57
+	"Oklahoma"	"40"	"2023"	"2023"	573	4053824	14.13	12.98	15.29	13.64	12.52	14.83	0.58
+	"Oklahoma"	"40"	"2024 "	"2024"	560	4095393	13.67	12.54	14.81	13.13	12.05	14.30	0.57
+	"Oregon"	"41"	"2021"	"2021"	505	4246155	11.89	10.86	12.93	10.88	9.93	11.92	0.50
+	"Oregon"	"41"	"2022"	"2022"	477	4240137	11.25	10.24	12.26	10.11	9.20	11.09	0.48
+	"Oregon"	"41"	"2023"	"2023"	489	4233358	11.55	10.53	12.57	10.40	9.48	11.41	0.48
+	"Oregon"	"41"	"2024 "	"2024"	524	4272371	12.26	11.21	13.32	10.84	9.91	11.85	0.49
+	"Pennsylvania"	"42"	"2021"	"2021"	997	12964056	7.69	7.21	8.17	7.15	6.70	7.63	0.23
+	"Pennsylvania"	"42"	"2022"	"2022"	1060	12972008	8.17	7.68	8.66	7.40	6.94	7.88	0.24
+	"Pennsylvania"	"42"	"2023"	"2023"	1077	12961683	8.31	7.81	8.81	7.46	7.00	7.94	0.24
+	"Pennsylvania"	"42"	"2024 "	"2024"	1079	13078751	8.25	7.76	8.74	7.43	6.97	7.91	0.24
+	"Rhode Island"	"44"	"2021"	"2021"	36	1095610	3.29	2.30	4.55	3.03	2.09	4.34	0.53
+	"Rhode Island"	"44"	"2022"	"2022"	23	1093734	2.10	1.33	3.16	1.77	1.11	2.77	0.38
+	"Rhode Island"	"44"	"2023"	"2023"	38	1095962	3.47	2.45	4.76	3.01	2.10	4.25	0.51
+	"Rhode Island"	"44"	"2024 "	"2024"	42	1112308	3.78	2.72	5.10	3.30	2.34	4.59	0.53
+	"South Carolina"	"45"	"2021"	"2021"	546	5190705	10.52	9.64	11.40	10.13	9.27	11.06	0.45
+	"South Carolina"	"45"	"2022"	"2022"	570	5282634	10.79	9.90	11.68	10.03	9.20	10.93	0.44
+	"South Carolina"	"45"	"2023"	"2023"	533	5373555	9.92	9.08	10.76	9.40	8.59	10.26	0.42
+	"South Carolina"	"45"	"2024 "	"2024"	612	5478831	11.17	10.29	12.06	10.53	9.68	11.44	0.44
+	"South Dakota"	"46"	"2021"	"2021"	98	895376	10.95	8.89	13.34	10.76	8.67	13.23	1.12
+	"South Dakota"	"46"	"2022"	"2022"	99	909824	10.88	8.84	13.25	10.79	8.71	13.24	1.11
+	"South Dakota"	"46"	"2023"	"2023"	89	919318	9.68	7.77	11.91	9.78	7.80	12.12	1.06
+	"South Dakota"	"46"	"2024 "	"2024"	117	924669	12.65	10.36	14.95	12.41	10.19	15.00	1.19
+	"Tennessee"	"47"	"2021"	"2021"	814	6975218	11.67	10.87	12.47	11.28	10.50	12.10	0.40
+	"Tennessee"	"47"	"2022"	"2022"	833	7051339	11.81	11.01	12.62	10.90	10.15	11.69	0.39
+	"Tennessee"	"47"	"2023"	"2023"	878	7126489	12.32	11.51	13.14	11.57	10.79	12.38	0.40
+	"Tennessee"	"47"	"2024 "	"2024"	816	7227750	11.29	10.52	12.06	10.66	9.92	11.44	0.38
+	"Texas"	"48"	"2021"	"2021"	2528	29527941	8.56	8.23	8.90	8.54	8.21	8.88	0.17
+	"Texas"	"48"	"2022"	"2022"	2644	30029572	8.80	8.47	9.14	8.70	8.37	9.04	0.17
+	"Texas"	"48"	"2023"	"2023"	2697	30503301	8.84	8.51	9.18	8.71	8.39	9.05	0.17
+	"Texas"	"48"	"2024 "	"2024"	2779	31290831	8.88	8.55	9.21	8.75	8.42	9.08	0.17
+	"Utah"	"49"	"2021"	"2021"	364	3337975	10.90	9.78	12.03	11.38	10.23	12.65	0.61
+	"Utah"	"49"	"2022"	"2022"	382	3380800	11.30	10.17	12.43	11.78	10.62	13.05	0.61
+	"Utah"	"49"	"2023"	"2023"	414	3417734	12.11	10.95	13.28	12.57	11.37	13.87	0.63
+	"Utah"	"49"	"2024 "	"2024"	378	3503613	10.79	9.70	11.88	11.15	10.04	12.37	0.58
+	"Vermont"	"50"	"2021"	"2021"	74	645570	11.46	9.00	14.39	10.20	7.90	13.12	1.25
+	"Vermont"	"50"	"2022"	"2022"	69	647064	10.66	8.30	13.50	9.28	7.10	12.05	1.18
+	"Vermont"	"50"	"2023"	"2023"	68	647464	10.50	8.16	13.31	9.38	7.17	12.23	1.21
+	"Vermont"	"50"	"2024 "	"2024"	61	648493	9.41	7.20	12.08	7.92	5.95	10.51	1.07
+	"Virginia"	"51"	"2021"	"2021"	709	8642274	8.20	7.60	8.81	7.82	7.24	8.43	0.30
+	"Virginia"	"51"	"2022"	"2022"	723	8683619	8.33	7.72	8.93	7.80	7.23	8.40	0.30
+	"Virginia"	"51"	"2023"	"2023"	730	8715698	8.38	7.77	8.98	7.81	7.24	8.41	0.30
+	"Virginia"	"51"	"2024 "	"2024"	729	8811195	8.27	7.67	8.87	7.73	7.17	8.33	0.29
+	"Washington"	"53"	"2021"	"2021"	617	7738692	7.97	7.34	8.60	7.51	6.92	8.15	0.31
+	"Washington"	"53"	"2022"	"2022"	665	7785786	8.54	7.89	9.19	7.78	7.19	8.41	0.31
+	"Washington"	"53"	"2023"	"2023"	696	7812880	8.91	8.25	9.57	8.36	7.74	9.02	0.32
+	"Washington"	"53"	"2024 "	"2024"	647	7958180	8.13	7.50	8.76	7.54	6.96	8.16	0.30
+	"West Virginia"	"54"	"2021"	"2021"	227	1782959	12.73	11.08	14.39	11.60	10.06	13.32	0.81
+	"West Virginia"	"54"	"2022"	"2022"	223	1775156	12.56	10.91	14.21	10.93	9.47	12.58	0.77
+	"West Virginia"	"54"	"2023"	"2023"	244	1770071	13.78	12.06	15.51	12.35	10.76	14.12	0.83
+	"West Virginia"	"54"	"2024 "	"2024"	203	1769979	11.47	9.89	13.05	10.46	9.00	12.12	0.77
+	"Wisconsin"	"55"	"2021"	"2021"	484	5895908	8.21	7.48	8.94	7.80	7.10	8.56	0.37
+	"Wisconsin"	"55"	"2022"	"2022"	529	5892539	8.98	8.21	9.74	8.48	7.75	9.27	0.38
+	"Wisconsin"	"55"	"2023"	"2023"	502	5910955	8.49	7.75	9.24	7.95	7.24	8.71	0.37
+	"Wisconsin"	"55"	"2024 "	"2024"	507	5960975	8.51	7.76	9.25	7.97	7.27	8.73	0.37
+	"Wyoming"	"56"	"2021"	"2021"	137	578803	23.67	19.71	27.63	22.75	19.00	27.09	2.00
+	"Wyoming"	"56"	"2022"	"2022"	104	581381	17.89	14.45	21.33	16.83	13.67	20.56	1.70
+	"Wyoming"	"56"	"2023"	"2023"	116	584057	19.86	16.25	23.48	18.96	15.58	22.93	1.81
+	"Wyoming"	"56"	"2024 "	"2024"	123	587618	20.93	17.23	24.63	19.72	16.29	23.72	1.83
+"---"
+"Dataset: Underlying Cause of Death, 2018-2024, Single Race"
+"Query Parameters:"
+"Title: firearm_suicide_2020_2024"
+"ICD-10 Codes: X72 (Intentional self-harm by handgun discharge); X73 (Intentional self-harm by rifle, shotgun and larger firearm"
+"discharge); X74 (Intentional self-harm by other and unspecified firearm discharge)"
+"Year/Month: 2021; 2022; 2023; 2024"
+"Group By: State; Year"
+"Show Totals: False"
+"Show Zero Values: True"
+"Show Suppressed: True"
+"Standard Population: 2000 U.S. Std. Population"
+"Calculate Rates Per: 100,000"
+"Rate Options: Default intercensal populations for years 2001-2009 (except Infant Age Groups)"
+"---"
+"Help: See http://wonder.cdc.gov/wonder/help/ucd-expanded.html for more information."
+"---"
+"Query Date: Dec 11, 2026 7:13:13 PM"
+"---"
+"Suggested Citation: Centers for Disease Control and Prevention, National Center for Health Statistics. National Vital Statistics"
+"System, Mortality 2018-2024 on CDC WONDER Online Database, released in 2026. Data are from the Multiple Cause of Death Files,"
+"2018-2024, as compiled from data provided by the 57 vital statistics jurisdictions through the Vital Statistics Cooperative"
+"Program. Accessed at http://wonder.cdc.gov/ucd-icd10-expanded.html on Dec 11, 2026 7:13:13 PM"
+"---"
+Caveats:
+"1. The populations used to calculate standard age-adjusted rates are documented here: More information:"
+"http://wonder.cdc.gov/wonder/help/ucd-expanded.html#2000 Standard Population."
+"2. The method used to calculate age-adjusted rates is documented here: More information:"
+"http://wonder.cdc.gov/wonder/help/ucd-expanded.html#Age-Adjusted Rates."
+"3. Deaths for persons of unknown age are included in counts and crude rates, but are not included in age-adjusted rates."
+"4. The method used to calculate 95% confidence intervals is documented here: More information:"
+"http://wonder.cdc.gov/wonder/help/ucd-expanded.html#Confidence-Intervals."
+"5. The method used to calculate standard errors is documented here: More information:"
+"http://wonder.cdc.gov/wonder/help/ucd-expanded.html#Standard-Errors."
+"6. The population figures for year 2024 are single-race estimates of the July 1 resident population, from the Vintage 2024"
+"postcensal series released by the Census Bureau on June 27, 2024. The 2024 series is based on the Modified Blended Base produced"
+"by the US Census Bureau in lieu of the April 1, 2020 decennial population count. The Modified Blended Base consists of the blend"
+"of Vintage 2020 postcensal population estimates for April 1, 2020, 2020 Demographic Analysis Estimates, and 2020 Census data"
+"from the internal Census Edited File (CEF). The population figures for year 2023 are single-race estimates of the July 1"
+"resident population, from the Vintage 2023 postcensal series released by the Census Bureau on June 27, 2024. The 2023 series is"
+"based on the Modified Blended Base produced by the US Census Bureau in lieu of the April 1, 2020 decennial population count. The"
+"Modified Blended Base consists of the blend of Vintage 2020 postcensal population estimates for April 1, 2020, 2020 Demographic"
+"Analysis Estimates, and 2020 Census data from the internal Census Edited File (CEF). The population figures for years 2022 are"
+"single-race estimates of the July 1 resident population, from the Vintage 2022 postcensal series released by the Census Bureau"
+"on June 22, 2023. The 2022 series is based on the Modified Blended Base produced by the US Census Bureau in lieu of the April 1,"
+"2020 decennial population count. The Modified Blended Base consists of the blend of Vintage 2020 postcensal population estimates"
+"for April 1, 2020, 2020 Demographic Analysis Estimates, and 2020 Census data from the internal Census Edited File (CEF). The"
+"population figures for years 2021 are single-race estimates of the July 1 resident population, based on the Blended Base"
+"produced by the US Census Bureau in lieu of the April 1, 2020 decennial population count, from the Vintage 2021 postcensal"
+"series released by the Census Bureau on June 30, 2022. The population figures for year 2020 are single-race estimates of the"
+"July 1 resident population, from the Vintage 2020 postcensal series based on April 2010 Census, released by the Census Bureau on"
+"July 27, 2021. The population figures for year 2019 are single-race estimates of the July 1 resident population, from the"
+"Vintage 2019 postcensal series based on April 2010 Census, released by the Census Bureau on June 25, 2020. The population"
+"figures for year 2018 are single-race estimates of the July 1 resident population, from the Vintage 2018 postcensal series based"
+"on April 2010 Census, released by the Census Bureau on June 20, 2019. More information:"
+"http://wonder.cdc.gov/wonder/help/ucd-expanded.html#Population Data."
+"7. The population figures used in the calculation of death rates for the age group 'under 1 year' are the estimates of the"
+"resident population that is under one year of age. More information: http://wonder.cdc.gov/wonder/help/ucd-expanded.html#Age"
+"Group."
+"8. Connecticut population estimates for 2022 and later years are reported for 9 planning regions as county equivalent areas,"
+"instead of the former 8 legacy counties in the Vintage 2022 postcensal series released by the Census Bureau on June 22, 2023,"
+"and in the Vintage 2023 postcensal series released by the Census Bureau on June 27, 2024. Populations estimates for the former"
+"counties are not available for 2022 and later years. More information:"
+"http://wonder.cdc.gov/wonder/help/ucd-expanded.html#Connecticut-2022."
+"9. After the creation of the final 2023 dataset, North Carolina updated the cause of death information for over 900 death"
+"certificates to include a cause of death code indicating drug overdose (ICD-10 underlying cause-of-death codes: X40-X44,"
+"X60-X64, X85, and Y10-Y14). Jurisdictions can continue to update death certificates after the closing of the mortality file. As"
+"a result, users should consider that the actual death count for drug overdose deaths for North Carolina in 2023 is over 4,400"
+"deaths, with a crude rate of approximately 41.0 per 100,000 population, and an age-adjusted rate of approximately 42.1 per"
+"100,000 population. These deaths will not be updated on the final mortality datasets."
+"10. Changes to cause of death classification affect reporting trends. More information:"
+"http://wonder.cdc.gov/wonder/help/ucd-expanded.html#ICD-10 Changes."

@@ -1,4 +1,16 @@
-url: https://github.com/vjcitn/bst260project-template
+url: https://tmk9872.github.io/finalproject/
+
 template:
   bootstrap: 5
 
+reference:
+- title: Project Datasets
+  desc: Datasets available for the analysis of firearm legislation and mortality.
+  contents:
+  - cdcfiremort
+  - gunleg
+
+- title: internal
+  contents:
+  - cdcmurd
+  - waterborne
