@@ -2,9 +2,6 @@
 
 ## Background and research question
 
-*Note the content in this background section is the same as the text in
-the proposal page*
-
 Firearms are used in a substantial share of suicide deaths in the United
 States, and attempts involving firearms are particularly likely to be
 fatal. Previous research has identified associations between firearm
@@ -15,9 +12,10 @@ in firearm suicide mortality, although findings vary across model
 specifications ([Luca et al. 2017](#ref-Luca2017)).
 
 I am interested in whether a similar association can be observed when
-examining state-level firearm legislation and suicide mortality.
-Specifically, I plan to focus on firearm purchase waiting-period laws,
-which may influence how readily firearms can be obtained.
+examining state-level firearm legislation from the RAND dataset and
+suicide mortality from CDC WONDER. Specifically, I plan to focus on
+firearm purchase waiting-period laws, which may influence how readily
+firearms can be obtained.
 
 **Research question:** Is the presence of a state firearm purchase
 waiting-period law associated with lower firearm suicide mortality rates
@@ -27,10 +25,10 @@ Note that the interpretation of this analysis is expected to be limited
 by potential confounding and limited data. The RAND legislation and CDC
 mortality datasets do not directly provide several potentially relevant
 state-level socioeconomic and contextual variables. While these could
-potentially be obtained from additional sources, the scope of the
+potentially be obtained from additional sources, **the scope of the
 analysis will focus on the data at hand and will look to highlight the
 difficulty of evaluating such relationships using limited observational
-data.
+data**.
 
 ## Data Preparation - CDC Mortality Data
 
@@ -869,10 +867,6 @@ Rather than contradicting existing research suggesting that
 waiting-period laws may reduce firearm suicide mortality, this analysis
 illustrates the difficulty of independently evaluating such
 relationships using limited observational data.
-
-In other words, this analysis should be regarded as a more limited
-exploratory investigation of a similar research question rather than a
-direct replication or reassessment of these studies.
 
 Future research incorporating more comprehensive state-level covariates,
 longer historical and post-transition observation periods, and
