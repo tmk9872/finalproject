@@ -1,20 +1,24 @@
 Package: finalproject
-Title: project code and narrative
-Version: 0.0.2
+Title: Exploring Factors Associated with Mental Health Outcomes
+Version: 1.0.0
 Authors@R:
     person(given = "Tae",
            family = "Kwak",
            role = c("aut", "cre"),
            email = "taehwankwak@hsph.harvard.edu")
-Description: provide text on what your project emphasizes and 
-	accomplishes in three or more complete sentences.
+Description: This package presents two observational studies of factors
+    associated with mental health outcomes. The first examines the
+    association between state firearm waiting-period laws and firearm
+    suicide mortality. The second investigates associations between
+    sleep, physical activity, socioeconomic status, and depressive
+    symptoms using NHANES data.
 Depends: R (>= 4.5.0)
 Suggests: knitr, testthat, rmarkdown, pkgdown
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
-URL: https://github.com/tmk9872/bst260
-BugReports: https://github.com/tmk9872/bst260/issues
+URL: https://github.com/tmk9872/finalproject
+BugReports: https://github.com/tmk9872/finalproject/issues
 Config/roxygen2/version: 8.1.1
 Roxygen: list(markdown=TRUE)
 LazyData: true

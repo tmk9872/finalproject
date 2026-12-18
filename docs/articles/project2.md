@@ -26,12 +26,11 @@ and illustrate the importance of model specification.
 
 ## Data Preparation
 
-The data are from the National Health and Nutrition Examination Survey
-(NHANES) ([National Center for Health Statistics,
-n.d.](#ref-CDCNHANES)), as provided in the `NHANES` R package. The
-dataset contains 10,000 resampled observations from the 2009–2012 survey
-cycles and was adapted for educational purposes. This analysis focuses
-on adults aged 20 years or older.
+The data used in this analysis are obtained from the NHANES R package
+([Pruim 2026](#ref-NHANES)). The dataset contains 10,000 resampled
+observations from the 2009–2012 survey cycles and was adapted for
+educational purposes. This analysis focuses on adults aged 20 years or
+older.
 
 ``` r
 
@@ -663,9 +662,9 @@ recognizing the limitations of observational data.
 
 ## References
 
-National Center for Health Statistics. n.d. *National Health and
-Nutrition Examination Survey*.
-<https://www.cdc.gov/nchs/nhanes/index.html>.
+Pruim, Randall. 2026. *NHANES: Data from the US National Health and
+Nutrition Examination Study*.
+<https://doi.org/10.32614/CRAN.package.NHANES>.
 
 Ridley, Matthew, Gautam Rao, Frank Schilbach, and Vikram Patel. 2020.
 “Poverty, Depression, and Anxiety: Causal Evidence and Mechanisms.”

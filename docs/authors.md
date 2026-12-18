@@ -7,15 +7,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/tmk9872/bst260/blob/HEAD/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/tmk9872/finalproject/blob/HEAD/DESCRIPTION)
 
-Kwak T (2026). *finalproject: project code and narrative*. R package
-version 0.0.2, <https://github.com/tmk9872/bst260>.
+Kwak T (2026). *finalproject: Exploring Factors Associated with Mental
+Health Outcomes*. R package version 1.0.0,
+<https://github.com/tmk9872/finalproject>.
 
     @Manual{,
-      title = {finalproject: project code and narrative},
+      title = {finalproject: Exploring Factors Associated with Mental Health Outcomes},
       author = {Tae Kwak},
       year = {2026},
-      note = {R package version 0.0.2},
-      url = {https://github.com/tmk9872/bst260},
+      note = {R package version 1.0.0},
+      url = {https://github.com/tmk9872/finalproject},
     }

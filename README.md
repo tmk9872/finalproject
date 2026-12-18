@@ -23,6 +23,10 @@ Examine whether state-level firearm purchase waiting-period laws are associated 
 
 The objective is to characterize observed associations between firearm legislation and suicide mortality.
 
+### Key Finding
+
+States with firearm waiting-period laws had substantially lower firearm suicide rates in unadjusted comparisons. However, this association was considerably attenuated and was no longer statistically significant after accounting for state and year fixed effects. The findings highlight the importance of confounding in observational policy research and the limitations of relying on a relatively small number of legislative transitions.
+
 ## Proposal 2: Correlates of Depressive Symptoms in NHANES
 
 ### Research Objective
@@ -37,3 +41,6 @@ The proposed analysis uses data derived from the 2009–2012 NHANES surveys, foc
 
 The primary outcome is self-reported depressive symptoms, rather than a clinical diagnosis of depression.
 
+### Key Finding
+
+Sleep duration, recreational physical activity, and income-to-poverty ratio were associated with depressive symptoms among adults in the NHANES dataset. The analysis identified a nonlinear association with sleep duration and evidence of an interaction between income-to-poverty ratio and recreational physical activity. The final logistic regression model demonstrated moderate discrimination, with an AUC of approximately 0.71.
