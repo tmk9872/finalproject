@@ -55,22 +55,23 @@ surveys, focusing on adults aged 20 years or older.
 The primary outcome is self-reported depressive symptoms, rather than a
 clinical diagnosis of depression.
 
-## Key Findings and Conclusions
-
-*To be updated upon completion of the final analysis.*
-
 # Package index
 
-## Project Datasets
+## Project 1 - Firearm Legislation and Suicide Mortality
 
-Datasets available for the analysis of firearm legislation and
-mortality.
+State-level firearm legislation and suicide mortality data.
 
-- [`cdcfiremort`](https://tmk9872.github.io/finalproject/reference/cdcfiremort.md)
-  : data from CDC on rates of mortality by firearm by state by year
 - [`gunleg`](https://tmk9872.github.io/finalproject/reference/gunleg.md)
   : data from RAND corporation on historical record of state
   legislatures actions on firearms control
+- [`mortality`](https://tmk9872.github.io/finalproject/reference/mortality.md)
+  : CDC firearm suicide mortality by state and year
+
+## Project 2 - Correlates of Depressive Symptoms
+
+Data obtained from the [NHANES R
+package](https://cran.r-project.org/package=NHANES), covering the
+2009–2012 survey cycles.
 
 # Articles
 
@@ -78,5 +79,7 @@ mortality.
 
 - [Final Project 1: Firearm Legislation and Suicide
   Mortality](https://tmk9872.github.io/finalproject/articles/project1.md):
+- [Final Project 2: Correlates of Depressive Symptoms in
+  NHANES](https://tmk9872.github.io/finalproject/articles/project2.md):
 - [260 Final Project
   Proposals](https://tmk9872.github.io/finalproject/articles/proposal.md):

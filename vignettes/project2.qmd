@@ -1,0 +1,547 @@
+---
+title: "Final Project 2: Correlates of Depressive Symptoms in NHANES"
+author: "Tae Kwak"
+format: html
+editor: visual
+bibliography: refs.bib
+---
+
+## Background and research question
+
+Mental health is shaped by a range of behavioral, socioeconomic, and demographic factors. Previous studies have identified associations between depression and sleep duration [@Zhai2015], physical activity [@Schuch2018], and socioeconomic circumstances [@Ridley2020]. These factors may also be related to one another.
+
+I am interested in whether sleep duration, physical activity, and income remain associated with depressive symptoms when considered together in a regression model, using the NHANES dataset.
+
+**Research question:** Among adults in the NHANES dataset, how are sleep duration, recreational physical activity, and household income relative to the poverty threshold associated with self-reported depressive symptoms after accounting for demographic characteristics?
+
+Note that the goal of this analysis is not to identify causal determinants of depression or develop a clinically validated prediction model, but rather to examine relationships among the available variables and illustrate the importance of model specification.
+
+## Data Preparation
+
+The data are from the National Health and Nutrition Examination Survey (NHANES) [@CDCNHANES], as provided in the `NHANES` R package. The dataset contains 10,000 resampled observations from the 2009–2012 survey cycles and was adapted for educational purposes. This analysis focuses on adults aged 20 years or older.
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+
+nhanes <- NHANES::NHANES
+
+#rename gender to sex, if it's gender
+if (!"Sex" %in% names(nhanes)) {
+  nhanes <- nhanes |> rename(Sex = Gender)
+}
+
+adults <- nhanes |>
+  filter(Age >= 20)
+
+dim(nhanes)
+dim(adults)
+```
+
+### Outcome and Main Predictors
+
+The primary outcome is `Depressed`, which records the frequency of feeling down, depressed, or hopeless over the previous two weeks. The actual dataset contains three observed categories: None, Several, and Most. A binary outcome is constructed comparing any reported symptoms (Several or Most) with None. This is a measure of one depressive symptom, not a diagnosis of depression.
+
+```{r}
+adults |> count(Depressed)
+
+adults <- adults |>
+  mutate(
+    depressed_any = case_when(
+      Depressed == "None" ~ 0L,
+      Depressed %in% c("Several", "Most") ~ 1L,
+      TRUE ~ NA_integer_
+    ),
+    active = case_when(
+      PhysActive == "Yes" ~ 1L,
+      PhysActive == "No" ~ 0L,
+      TRUE ~ NA_integer_
+    ),
+    sleep_c = SleepHrsNight - 7,
+    age_c = Age - 45,
+    across(c(Sex, Education, Race1), factor)
+  )
+```
+
+The three main predictors are:
+
+- `SleepHrsNight`: usual hours of sleep on weekdays or workdays. Sleep is centered at seven hours for subsequent nonlinear regression.
+- `PhysActive`: whether the participant reports moderate- or vigorous-intensity recreational physical activity.
+- `Poverty`: family income relative to the poverty threshold (a value of one corresponds to the threshold). The ratio is capped at five in the dataset.
+
+Age, sex, education, and race/ethnicity (`Race1`) are included as demographic adjustment variables. Age is centered at 45 years for subsequent regression.
+
+## Exploratory Data Analysis
+
+### Missing Data
+
+Before exploring the relationships between the outcome and predictors, the extent of missingness is examined among all adults aged 20 years or older.
+
+```{r}
+#| message: false
+#| warning: false
+core_vars <- c("SleepHrsNight", "PhysActive", "Poverty",
+               "Age", "Sex", "Education", "Race1")
+
+adults |>
+  select(Depressed, all_of(core_vars)) |>
+  summarize(across(everything(), ~sum(is.na(.x)))) |>
+  pivot_longer(everything(), names_to = "Variable", values_to = "Missing") |>
+  mutate(Percent = 100 * Missing / nrow(adults)) |>
+  arrange(desc(Missing))
+```
+
+Missingness is concentrated in the outcome and income-to-poverty ratio. To understand how this affects the analytical sample, observations are classified based on whether the outcome, any of the predictors, or both are missing.
+
+```{r}
+#| message: false
+#| warning: false
+adults <- adults |>
+  mutate(
+    missing_outcome = is.na(depressed_any),
+    missing_predictors = if_any(all_of(core_vars), is.na),
+    missing_group = case_when(
+      missing_outcome & missing_predictors ~ "Both",
+      missing_outcome ~ "Outcome only",
+      missing_predictors ~ "Predictors only",
+      TRUE ~ "Complete"
+    )
+  )
+
+adults |>
+  count(missing_group) |>
+  mutate(Percent = 100 * n / sum(n)) |>
+  knitr::kable(digits = 1,
+               col.names = c("Missing data", "Observations", "%"))
+```
+
+Approximately 11% of adult observations have a missing outcome, and 7.8% have at least one missing predictor, with overlap between these groups. Complete-case analysis retains approximately 83% of the adult observations.
+
+To assess potential selection bias, the characteristics of observations with and without a recorded depressive symptom outcome are compared. Among observations with a recorded outcome, symptom prevalence is also compared by whether the predictors are complete.
+
+```{r}
+#| echo: false
+adults |>
+  group_by(missing_outcome) |>
+  summarize(
+    N = n(),
+    `Mean age` = mean(Age, na.rm = TRUE),
+    `Mean poverty ratio` = mean(Poverty, na.rm = TRUE),
+    `Mean sleep hours` = mean(SleepHrsNight, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  knitr::kable(digits = 2,
+               col.names = c("Missing outcome", "N", "Mean age",
+                             "Mean income-to-poverty ratio", "Mean sleep hours"))
+
+adults |>
+  filter(!missing_outcome) |>
+  group_by(missing_predictors) |>
+  summarize(
+    N = n(),
+    `Symptoms (%)` = 100 * mean(depressed_any),
+    .groups = "drop"
+  ) |>
+  knitr::kable(digits = 1,
+               col.names = c("Missing predictors", "N", "Symptoms (%)"))
+```
+
+Observations with missing outcomes are generally younger and have lower recorded income-to-poverty ratios. Also, among observations with a recorded outcome, symptom prevalence is higher among those excluded for missing predictors (approximately 26%, compared with 21% among complete cases). This suggests that complete cases may not be a random subset of the available observations.
+
+For simplicity, a complete-case approach is retained, and this is acknowledged as a limitation.
+
+```{r}
+analysis_data <- adults |>
+  filter(!missing_outcome, !missing_predictors) |>
+  droplevels()
+```
+
+### Depressive Symptom Frequency
+
+```{r}
+#| echo: false
+analysis_data |>
+  count(Depressed) |>
+  mutate(Percent = 100 * n / sum(n)) |>
+  knitr::kable(digits = 1)
+```
+
+Approximately 21% of complete-case observations report feeling down, depressed, or hopeless at least several days during the reference period.
+
+### Depressive Symptoms by Sleep Duration, Physical Activity, and Income
+
+The proportion of observations reporting depressive symptoms is examined across the three main predictors. Sleep duration and income are categorized for visualization only; continuous measurements are retained for regression analysis.
+
+```{r}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 7
+eda_data <- analysis_data |>
+  mutate(
+    sleep_group = case_when(
+      SleepHrsNight <= 5 ~ "5 or less",
+      SleepHrsNight == 6 ~ "6",
+      SleepHrsNight <= 8 ~ "7-8",
+      SleepHrsNight == 9 ~ "9",
+      TRUE ~ "10 or more"
+    ),
+    sleep_group = factor(sleep_group,
+                         levels = c("5 or less", "6", "7-8", "9", "10 or more")),
+    poverty_group = cut(Poverty, breaks = c(0, 1, 2, 3, 4, Inf),
+                        right = FALSE, include.lowest = TRUE,
+                        labels = c("Below 1", "1-<2", "2-<3", "3-<4", "4 or more"))
+  )
+
+prevalence_plot <- function(data, variable, xlabel) {
+  data |>
+    group_by({{ variable }}) |>
+    summarize(n = n(), prevalence = mean(depressed_any), .groups = "drop") |>
+    ggplot(aes(x = {{ variable }}, y = prevalence)) +
+    geom_col(fill = "steelblue", width = 0.7) +
+    geom_text(aes(label = paste0(round(100 * prevalence, 1), "%\n(n=", n, ")")),
+              vjust = -0.2, size = 3) +
+    scale_y_continuous(labels = scales::label_percent(),
+                       limits = c(0, 0.45)) +
+    labs(x = xlabel, y = "Reporting depressive symptoms") +
+    theme_minimal()
+}
+
+prevalence_plot(eda_data, sleep_group, "Hours of sleep")
+prevalence_plot(eda_data, PhysActive, "Recreational physical activity")
+prevalence_plot(eda_data, poverty_group, "Income-to-poverty ratio")
+```
+
+Both short sleep duration and long sleep duration are associated with a higher prevalence of depressive symptoms, suggesting that the relationship may not be linear.
+
+Individuals reporting recreational physical activity exhibit lower symptom prevalence. A clear socioeconomic association is also observed: approximately 35% of observations below the poverty threshold report depressive symptoms, compared with 14% among those at or above four times the poverty threshold.
+
+These comparisons are unadjusted, and the three predictors may be related to one another.
+
+## Logistic Regression Analysis
+
+### Unadjusted and Multivariable Logistic Regression
+
+First, separate logistic regression models are fitted for each of the three main predictors. The predictors are then included together in a multivariable model, followed by adjustment for demographic characteristics.
+
+```{r}
+model_sleep <- glm(depressed_any ~ sleep_c, data = analysis_data,
+                   family = binomial)
+model_active <- glm(depressed_any ~ active, data = analysis_data,
+                    family = binomial)
+model_poverty <- glm(depressed_any ~ Poverty, data = analysis_data,
+                     family = binomial)
+
+model_mutual <- glm(depressed_any ~ sleep_c + active + Poverty,
+                     data = analysis_data, family = binomial)
+
+model_demo <- glm(depressed_any ~ sleep_c + active + Poverty +
+                    age_c + Sex + Education + Race1,
+                  data = analysis_data, family = binomial)
+```
+
+```{r}
+#| echo: false
+
+or_table <- function(model, label) {
+  coefs <- coef(summary(model))
+  tibble(
+    term = rownames(coefs),
+    OR = exp(coefs[, 1]),
+    lower = exp(coefs[, 1] - qnorm(0.975) * coefs[, 2]),
+    upper = exp(coefs[, 1] + qnorm(0.975) * coefs[, 2]),
+    p = coefs[, 4],
+    model = label
+  )
+}
+
+main_terms <- c("sleep_c", "active", "Poverty")
+main_labels <- c(sleep_c = "Sleep (per hour)",
+                 active = "Physically active (vs. inactive)",
+                 Poverty = "Income-to-poverty ratio (per unit)")
+
+or_comparison <- bind_rows(
+  or_table(model_sleep, "Unadjusted"),
+  or_table(model_active, "Unadjusted"),
+  or_table(model_poverty, "Unadjusted"),
+  or_table(model_mutual, "Mutually adjusted"),
+  or_table(model_demo, "Demographically adjusted")
+) |>
+  filter(term %in% main_terms) |>
+  mutate(Predictor = unname(main_labels[term]),
+         model = factor(model, levels = c("Unadjusted", "Mutually adjusted",
+                                          "Demographically adjusted")))
+
+or_comparison |>
+  mutate(`OR (95% CI)` = sprintf("%.2f (%.2f, %.2f)", OR, lower, upper)) |>
+  select(Predictor, model, `OR (95% CI)`) |>
+  pivot_wider(names_from = model, values_from = `OR (95% CI)`) |>
+  knitr::kable()
+
+or_comparison |>
+  ggplot(aes(x = OR, y = model, color = model)) +
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray50") +
+  geom_errorbar(aes(xmin = lower, xmax = upper),
+                orientation = "y", width = 0.15) +
+  geom_point(size = 2.5) +
+  facet_wrap(~ Predictor, ncol = 1) +
+  labs(x = "Odds ratio (conventional 95% CI)", y = NULL) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+All three predictors remain negatively associated with depressive symptoms after adjustment. The association with physical activity exhibits the most attenuation, suggesting that part of the crude association overlaps with other measured characteristics.
+
+### Examination of Nonlinear Relationships
+
+The logistic regression models above assume a linear relationship between each continuous predictor and the log odds of reporting depressive symptoms. However, the exploratory analysis suggests that this assumption may not be appropriate for sleep duration.
+
+A quadratic term and a natural cubic spline are considered for sleep duration. Model fit is compared using the Akaike Information Criterion (AIC) and, for nested models, the likelihood ratio test.
+
+```{r}
+model_quad <- update(model_demo, . ~ . + I(sleep_c^2))
+model_spline <- update(model_demo,
+                       . ~ . - sleep_c + splines::ns(sleep_c, df = 4))
+
+AIC(model_demo, model_quad, model_spline)
+anova(model_demo, model_quad, test = "Chisq")
+```
+
+The quadratic specification improves model fit substantially compared with the linear specification. Although a spline allows greater flexibility, a quadratic term is retained for its relative simplicity and interpretability.
+
+The linear logit assumption is also examined for age and income-to-poverty ratio by adding quadratic terms individually.
+
+```{r}
+model_age <- update(model_quad, . ~ . + I(age_c^2))
+model_poverty_quad <- update(model_age, . ~ . + I(Poverty^2))
+
+anova(model_quad, model_age, test = "Chisq")
+anova(model_age, model_poverty_quad, test = "Chisq")
+```
+
+A quadratic term for age improves fit and is retained for subsequent analyses. In contrast, the quadratic income term provides little additional improvement, and income is retained as a linear predictor on the logit scale.
+
+### Consideration for Additional Features
+
+The models above account for a relatively limited set of characteristics. Other social and health-related variables in the NHANES dataset may be associated with both depressive symptoms and the three main predictors. To explore whether the original estimates are sensitive to additional adjustment, the following candidate variables are considered: marital status, employment status, BMI, diabetes status, smoking status, and survey cycle.
+
+Rather than creating separate analyses for each variable, forward stepwise selection is used to illustrate an approach to variable selection. The main predictors, demographic adjustment variables, and quadratic terms for sleep and age are retained in all models.
+
+Note that variables such as `SleepTrouble`, `LittleInterest`, and `DaysMentHlthBad` are not included as candidates because of their close relationship to the outcome or to the sleep exposure.
+
+Smoking status is constructed from `Smoke100` and `SmokeNow`. The latter is only asked of participants reporting at least 100 lifetime cigarettes, so missingness for participants below this threshold reflects the questionnaire structure rather than an unavailable smoking status.
+
+```{r}
+expanded_candidates <- analysis_data |>
+  mutate(
+    SmokingStatus = case_when(
+      Smoke100 == "No" ~ "Never or fewer than 100 cigarettes",
+      Smoke100 == "Yes" & SmokeNow == "No" ~ "Former",
+      Smoke100 == "Yes" & SmokeNow == "Yes" ~ "Current",
+      TRUE ~ NA_character_
+    ),
+    across(c(MaritalStatus, Work, Diabetes, SmokingStatus, SurveyYr), factor)
+  )
+
+candidate_vars <- c("MaritalStatus", "Work", "BMI", "Diabetes",
+                    "SmokingStatus", "SurveyYr")
+
+expanded_candidates |>
+  summarize(across(all_of(candidate_vars), ~sum(is.na(.x)))) |>
+  pivot_longer(everything(), names_to = "Variable", values_to = "Missing")
+
+# All selection models must be compared on the same observations.
+expanded_data <- expanded_candidates |>
+  drop_na(all_of(candidate_vars)) |>
+  droplevels()
+
+nrow(expanded_data)
+```
+
+Only 43 additional observations are excluded relative to the initial complete-case sample.
+
+```{r}
+model_base <- glm(formula(model_age), data = expanded_data,
+                  family = binomial)
+
+model_full <- update(model_base,
+                     . ~ . + MaritalStatus + Work + BMI + Diabetes +
+                       SmokingStatus + SurveyYr)
+
+model_selected <- step(
+  model_base,
+  scope = list(lower = formula(model_base), upper = formula(model_full)),
+  direction = "forward",
+  trace = 0
+)
+
+model_selected$anova |>
+  as.data.frame() |>
+  select(Step, Df, AIC) |>
+  mutate(Step = if_else(is.na(Step) | Step == "", "Starting model", Step)) |>
+  knitr::kable(digits = 2)
+```
+
+Marital status and employment status provide the largest improvements in model fit, followed by smoking status. BMI, survey cycle, and diabetes contribute considerably smaller improvements. Under this procedure, all six candidate variables are retained.
+
+```{r}
+#| echo: false
+expanded_or <- bind_rows(
+  or_table(model_base, "Starting model"),
+  or_table(model_full, "All candidates")
+) |>
+  filter(term %in% c("active", "Poverty")) |>
+  mutate(Predictor = unname(main_labels[term]),
+         `OR (95% CI)` = sprintf("%.2f (%.2f, %.2f)", OR, lower, upper))
+
+expanded_or |>
+  select(Predictor, model, `OR (95% CI)`) |>
+  pivot_wider(names_from = model, values_from = `OR (95% CI)`)
+```
+
+The estimated association with income attenuates with additional adjustment, but remains negative. The physical activity association also remains negative. This highlights that associations can depend on which social and health characteristics are included in the model.
+
+### Interaction Between Physical Activity and Income
+
+Given the relationship between socioeconomic circumstances and both physical activity and mental health, an interaction between physical activity and income-to-poverty ratio is explored.
+
+```{r}
+model_interaction <- update(model_selected, . ~ . + active:Poverty)
+
+anova(model_selected, model_interaction, test = "Chisq")
+AIC(model_selected, model_interaction)
+```
+
+The interaction improves model fit. The following visualization compares the conditional odds ratio for activity calculated at selected income-to-poverty ratios. Its confidence interval accounts for the covariance between the main activity coefficient and the interaction coefficient.
+
+```{r}
+#| echo: false
+activity_or <- function(model, pir) {
+  b <- coef(model)
+  V <- vcov(model)
+  interaction_term <- intersect(c("active:Poverty", "Poverty:active"), names(b))
+  stopifnot(length(interaction_term) == 1)
+  log_or <- b["active"] + pir * b[interaction_term]
+  se <- sqrt(V["active", "active"] +
+             pir^2 * V[interaction_term, interaction_term] +
+             2 * pir * V["active", interaction_term])
+  tibble(Poverty = pir, OR = exp(log_or),
+         lower = exp(log_or - qnorm(0.975) * se),
+         upper = exp(log_or + qnorm(0.975) * se))
+}
+
+activity_or(model_interaction, 0:5) |>
+  ggplot(aes(x = Poverty, y = OR)) +
+  geom_hline(yintercept = 1, linetype = "dashed", color = "gray50") +
+  geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.12) +
+  geom_line(color = "steelblue") +
+  geom_point(color = "steelblue", size = 2.5) +
+  labs(title = "Association Between Physical Activity and Depressive Symptoms",
+       x = "Income-to-poverty ratio", y = "Conditional odds ratio (95% CI)") +
+  theme_minimal()
+```
+
+The negative association between physical activity and depressive symptoms is more pronounced at lower income levels. This suggests that the behavioral and socioeconomic associations may not operate independently. Though, this exploratory finding should not be interpreted as evidence that physical activity interventions are more effective among lower-income individuals.
+
+
+### Model Fit
+
+The discrimination and calibration of the final logistic regression model, including the interaction between physical activity and income, are examined.
+
+Discrimination is assessed using the area under the ROC curve (AUC), which measures how well the model distinguishes between individuals with and without depressive symptoms.
+
+```{r}
+#| echo: false
+
+fit_data <- tibble(
+  observed = model.response(model.frame(model_interaction)),
+  predicted = fitted(model_interaction)
+)
+
+# Calculate AUC using the rank-sum statistic
+n1 <- sum(fit_data$observed == 1)
+n0 <- sum(fit_data$observed == 0)
+
+auc <- (sum(rank(fit_data$predicted)[fit_data$observed == 1]) -
+          n1 * (n1 + 1) / 2) / (n1 * n0)
+
+round(auc, 3)
+```
+
+The final model has an AUC of approximately 0.71, indicating moderate discrimination.
+
+Calibration is assessed by grouping observations into deciles of predicted probability and comparing the mean predicted probability with the observed proportion of individuals reporting depressive symptoms.
+
+```{r}
+#| echo: false
+
+calibration_data <- fit_data |>
+  mutate(decile = ntile(predicted, 10)) |>
+  group_by(decile) |>
+  summarize(
+    predicted = mean(predicted),
+    observed = mean(observed),
+    .groups = "drop"
+  )
+
+calibration_data |>
+  ggplot(aes(x = predicted, y = observed)) +
+  geom_abline(slope = 1, intercept = 0,
+              linetype = "dashed", color = "gray50") +
+  geom_point(size = 3, color = "steelblue") +
+  coord_equal(xlim = c(0, 0.6), ylim = c(0, 0.6)) +
+  scale_x_continuous(labels = scales::label_percent()) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(
+    title = "Calibration of the Final Model",
+    x = "Mean predicted probability",
+    y = "Observed proportion"
+  )
+```
+
+The predicted probabilities are generally consistent with the observed proportions, although some deviations are observed among higher-risk groups.
+
+Note that both discrimination and calibration are assessed using the same data on which the model was fitted. Therefore, these results may lean towards being more optimistic.
+
+
+## Summary of Findings
+
+This analysis examined the relationship between sleep duration, physical activity, and income-to-poverty ratio and self-reported depressive symptoms in the NHANES dataset.
+
+All three predictors exhibited negative associations with depressive symptoms in the initial logistic regression models. Additional adjustment for demographic, social, and physical health characteristics attenuated these associations, particularly for income.
+
+The analysis also identified a nonlinear relationship between sleep duration and depressive symptoms, illustrating the limitations of assuming a linear relationship on the logit scale. Furthermore, the negative association between physical activity and depressive symptoms was more pronounced at lower income levels.
+
+## Discussion and Limitations
+
+### Methodological Limitations
+
+The findings should be interpreted with several limitations in mind.
+
+- The data are cross-sectional, and the temporal relationships between variables cannot be established. Depressive symptoms may influence sleep, physical activity, and income rather than only being influenced by these factors.
+- Complete-case analysis excludes approximately 17% of adult observations before additional feature selection. Individuals excluded due to missing predictors exhibit higher observed symptom prevalence, raising concerns about potential selection bias.
+- The outcome captures a single self-reported depressive symptom rather than a clinical diagnosis of depression. The predictors also have measurement limitations.
+- The NHANES dataset used in this analysis was resampled for educational purposes and contains repeated participant IDs. Conventional statistical inference does not account for this dependence or the original complex survey design.
+
+### Comparison with Existing Literature
+
+The observed associations are generally consistent with existing research.
+
+In a meta-analysis of prospective studies, @Zhai2015 found elevated depression risk associated with both short and long sleep duration, consistent with the nonlinear relationship explored in this analysis.
+
+Similarly, @Schuch2018 found a negative association between physical activity and incident depression. The interaction between physical activity and income identified in this analysis warrants further investigation but should not be interpreted as evidence of differences in the effectiveness of physical activity interventions across income levels.
+
+Finally, @Ridley2020 reviewed evidence of bidirectional causal relationships between poverty and mental illness. The observed association between income and depressive symptoms highlights the relevance of socioeconomic circumstances to mental health.
+
+## Conclusion
+
+This project highlights the importance of considering behavioral and socioeconomic circumstances together when examining mental health outcomes. It also demonstrates how covariate adjustment, nonlinear specifications, and interaction terms can influence the interpretation of relationships in regression models.
+
+Future research incorporating longitudinal data, more comprehensive measures of depression, and appropriate survey-design methods could provide a more rigorous assessment of these relationships.
+
+Ultimately, this analysis illustrates the value of examining both behavioral and socioeconomic correlates of mental health while recognizing the limitations of observational data.
+
+## References
+
+::: {#refs}
+:::

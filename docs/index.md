@@ -54,7 +54,3 @@ surveys, focusing on adults aged 20 years or older.
 
 The primary outcome is self-reported depressive symptoms, rather than a
 clinical diagnosis of depression.
-
-## Key Findings and Conclusions
-
-*To be updated upon completion of the final analysis.*

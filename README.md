@@ -37,7 +37,3 @@ The proposed analysis uses data derived from the 2009–2012 NHANES surveys, foc
 
 The primary outcome is self-reported depressive symptoms, rather than a clinical diagnosis of depression.
 
-## Key Findings and Conclusions
-
-*To be updated upon completion of the final analysis.*
-

@@ -4,13 +4,19 @@ template:
   bootstrap: 5
 
 reference:
-- title: Project Datasets
-  desc: Datasets available for the analysis of firearm legislation and mortality.
+- title: Project 1 - Firearm Legislation and Suicide Mortality
+  desc: State-level firearm legislation and suicide mortality data.
   contents:
-  - cdcfiremort
   - gunleg
+  - mortality
+
+- title: Project 2 - Correlates of Depressive Symptoms
+  desc: >
+    Data obtained from the [NHANES R package](https://cran.r-project.org/package=NHANES),
+    covering the 2009–2012 survey cycles.
 
 - title: internal
   contents:
+  - cdcfiremort
   - cdcmurd
   - waterborne

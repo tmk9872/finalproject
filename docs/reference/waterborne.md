@@ -5,7 +5,7 @@ data from CDC on waterborne and foodborne illness events
 ## Usage
 
 ``` r
-data(waterborne)
+waterborne
 ```
 
 ## Format

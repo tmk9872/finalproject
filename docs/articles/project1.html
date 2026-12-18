@@ -36,6 +36,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/project1.html">Final Project 1: Firearm Legislation and Suicide Mortality</a></li>
+    <li><a class="dropdown-item" href="../articles/project2.html">Final Project 2: Correlates of Depressive Symptoms in NHANES</a></li>
     <li><a class="dropdown-item" href="../articles/proposal.html">260 Final Project Proposals</a></li>
   </ul>
 </li>
@@ -71,7 +72,7 @@
     <section class="level2"><h2 id="background-and-research-question">Background and research question<a class="anchor" aria-label="anchor" href="#background-and-research-question"></a>
 </h2>
 <p>Firearms are used in a substantial share of suicide deaths in the United States, and attempts involving firearms are particularly likely to be fatal. Previous research has identified associations between firearm availability and suicide mortality <span class="citation" data-cites="RAND2018">(<a href="#ref-RAND2018" role="doc-biblioref">RAND Corporation 2018</a>)</span>. More specifically, research has suggested that firearm purchase waiting-period laws may be associated with reductions in firearm suicide mortality, although findings vary across model specifications <span class="citation" data-cites="Luca2017">(<a href="#ref-Luca2017" role="doc-biblioref">Luca et al. 2017</a>)</span>.</p>
-<p>I am interested in whether a similar association can be observed when examining state-level firearm legislation from the RAND dataset and suicide mortality from CDC WONDER. Specifically, I plan to focus on firearm purchase waiting-period laws, which may influence how readily firearms can be obtained.</p>
+<p>I am interested in whether a similar association can be observed when examining state-level firearm legislation from the RAND State Firearm Law database and suicide mortality data from CDC WONDER. Specifically, I plan to focus on firearm purchase waiting-period laws, which may influence how readily firearms can be obtained.</p>
 <p><strong>Research question:</strong> Is the presence of a state firearm purchase waiting-period law associated with lower firearm suicide mortality rates across U.S. states?</p>
 <p>Note that the interpretation of this analysis is expected to be limited by potential confounding and limited data. The RAND legislation and CDC mortality datasets do not directly provide several potentially relevant state-level socioeconomic and contextual variables. While these could potentially be obtained from additional sources, <strong>the scope of the analysis will focus on the data at hand and will look to highlight the difficulty of evaluating such relationships using limited observational data</strong>.</p>
 </section><section class="level2"><h2 id="data-preparation---cdc-mortality-data">Data Preparation - CDC Mortality Data<a class="anchor" aria-label="anchor" href="#data-preparation---cdc-mortality-data"></a>
@@ -181,7 +182,7 @@
 </div>
 </section><section class="level3"><h3 id="transformation-of-legislative-data">Transformation of Legislative Data<a class="anchor" aria-label="anchor" href="#transformation-of-legislative-data"></a>
 </h3>
-<p>The RAND dataset contains historical legislative records rather than annual indicators of legislative status. To merge this dataset with the CDC mortality data, it must be transformed into a state-year dataset indicating whether a waiting-period law was in effect in each state during each year.</p>
+<p>The RAND dataset <span class="citation" data-cites="RANDLawDatabase">(<a href="#ref-RANDLawDatabase" role="doc-biblioref">RAND Corporation, n.d.</a>)</span> contains historical legislative records rather than annual indicators of legislative status. To merge this dataset with the CDC mortality data, it must be transformed into a state-year dataset indicating whether a waiting-period law was in effect in each state during each year.</p>
 <p>First, the types of legislative changes are examined for each waiting-period subtype.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
@@ -841,6 +842,9 @@ RAND Corporation. 2018. <em>The Relationship Between Firearm Availability and Su
 </div>
 <div id="ref-RANDWaiting2026" class="csl-entry" role="listitem">
 RAND Corporation. 2026. <em>Effects of Waiting Periods on Suicide</em>. <a href="https://www.rand.org/research/gun-policy/analysis/waiting-periods/suicide.html" class="external-link">https://www.rand.org/research/gun-policy/analysis/waiting-periods/suicide.html</a>.
+</div>
+<div id="ref-RANDLawDatabase" class="csl-entry" role="listitem">
+RAND Corporation. n.d. <em>State Firearm Law Navigator</em>. <a href="https://www.rand.org/research/gun-policy/law-navigator.html" class="external-link">https://www.rand.org/research/gun-policy/law-navigator.html</a>.
 </div>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">

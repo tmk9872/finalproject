@@ -87,7 +87,7 @@ waiting_state |>
 
 ### Transformation of Legislative Data
 
-The RAND dataset contains historical legislative records rather than annual indicators of legislative status. To merge this dataset with the CDC mortality data, it must be transformed into a state-year dataset indicating whether a waiting-period law was in effect in each state during each year.
+The RAND dataset [@RANDLawDatabase] contains historical legislative records rather than annual indicators of legislative status. To merge this dataset with the CDC mortality data, it must be transformed into a state-year dataset indicating whether a waiting-period law was in effect in each state during each year.
 
 First, the types of legislative changes are examined for each waiting-period subtype.
 

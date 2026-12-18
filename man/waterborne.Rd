@@ -8,7 +8,7 @@
 An object of class \code{list} of length 66713.
 }
 \usage{
-data(waterborne)
+waterborne
 }
 \description{
 data from CDC on waterborne and foodborne illness events
